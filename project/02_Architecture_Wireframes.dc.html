@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<meta name="design_doc_mode" content="canvas">
+
+<!-- SITEMAP -->
+<div style="position: absolute; left: 40px; top: 40px; width: 500px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 18px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">SITEMAP</h2>
+    
+    <div style="font-family: monospace; font-size: 12px; line-height: 1.8; color: #666;">
+      <div style="color: #1a1a1a; font-weight: 600;">🏠 Home</div>
+      <div style="margin-left: 20px; color: #999;">├─ Menú del día (hero)</div>
+      <div style="margin-left: 20px; color: #999;">├─ Categorías</div>
+      <div style="margin-left: 20px; color: #999;">└─ Promociones</div>
+      
+      <div style="margin-top: 12px; color: #1a1a1a; font-weight: 600;">🍗 Categorías</div>
+      <div style="margin-left: 20px; color: #999;">├─ Pollo</div>
+      <div style="margin-left: 20px; color: #999;">├─ Carnes</div>
+      <div style="margin-left: 20px; color: #999;">├─ Acompañamientos</div>
+      <div style="margin-left: 20px; color: #999;">├─ Bebidas</div>
+      <div style="margin-left: 20px; color: #999;">├─ Postres</div>
+      <div style="margin-left: 20px; color: #999;">└─ Promociones</div>
+      
+      <div style="margin-top: 12px; color: #1a1a1a; font-weight: 600;">🛒 Carrito</div>
+      <div style="margin-left: 20px; color: #999;">├─ Resumen</div>
+      <div style="margin-left: 20px; color: #999;">├─ Editar cantidades</div>
+      <div style="margin-left: 20px; color: #999;">└─ Ir a checkout</div>
+      
+      <div style="margin-top: 12px; color: #1a1a1a; font-weight: 600;">💳 Checkout</div>
+      <div style="margin-left: 20px; color: #999;">├─ Datos (nombre, teléfono)</div>
+      <div style="margin-left: 20px; color: #999;">├─ Retiro vs Delivery</div>
+      <div style="margin-left: 20px; color: #999;">├─ Horario (si retiro)</div>
+      <div style="margin-left: 20px; color: #999;">├─ Dirección (si delivery)</div>
+      <div style="margin-left: 20px; color: #999;">├─ Método de pago</div>
+      <div style="margin-left: 20px; color: #999;">└─ Confirmar pedido</div>
+      
+      <div style="margin-top: 12px; color: #1a1a1a; font-weight: 600;">✅ Pedido Confirmado</div>
+      <div style="margin-left: 20px; color: #999;">├─ Número de pedido</div>
+      <div style="margin-left: 20px; color: #999;">├─ Hora estimada</div>
+      <div style="margin-left: 20px; color: #999;">├─ Compartir estado</div>
+      <div style="margin-left: 20px; color: #999;">└─ Seguimiento en vivo</div>
+      
+      <div style="margin-top: 12px; color: #1a1a1a; font-weight: 600;">👩‍💼 Silvina (Admin)</div>
+      <div style="margin-left: 20px; color: #999;">├─ Pedidos (Nueva → Preparando → Listo → Entregado)</div>
+      <div style="margin-left: 20px; color: #999;">├─ Productos</div>
+      <div style="margin-left: 20px; color: #999;">├─ Categorías</div>
+      <div style="margin-left: 20px; color: #999;">├─ Horarios</div>
+      <div style="margin-left: 20px; color: #999;">├─ Reportes (básicos)</div>
+      <div style="margin-left: 20px; color: #999;">└─ Configuración</div>
+      
+      <div style="margin-top: 12px; color: #1a1a1a; font-weight: 600;">ℹ️ Estáticas</div>
+      <div style="margin-left: 20px; color: #999;">├─ Sobre nosotros</div>
+      <div style="margin-left: 20px; color: #999;">├─ Contacto</div>
+      <div style="margin-left: 20px; color: #999;">└─ Preguntas frecuentes</div>
+    </div>
+  </div>
+</div>
+
+<!-- USER FLOW - CLIENTE -->
+<div style="position: absolute; left: 580px; top: 40px; width: 500px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 18px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">USER FLOW: CLIENTE</h2>
+    
+    <div style="font-size: 12px; line-height: 2; color: #555;">
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">1. Ver menú</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Home → Categorías → Filtrar</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">2. Seleccionar productos</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Ver detalles → Elegir cantidad → Agregar al carrito</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">3. Revisar carrito</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Ver resumen → Editar → Proceder al pago</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">4. Checkout rápido</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Nombre + Teléfono → Retiro/Delivery → Horario/Dirección → Pago</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">5. Seguimiento</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Número de pedido → Estado en vivo → Aviso cuando esté listo</div>
+      
+      <div style="margin-top: 16px; padding: 12px; background: #F5E6D3; border-radius: 4px; font-size: 11px; color: #666;">
+        <strong>⏱️ Meta:</strong> Compra completa en &lt; 60 segundos
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- USER FLOW - SILVINA -->
+<div style="position: absolute; left: 1120px; top: 40px; width: 500px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 18px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">USER FLOW: SILVINA (Admin)</h2>
+    
+    <div style="font-size: 12px; line-height: 2; color: #555;">
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">1. Ver pedidos nuevos</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Notificación (sonido/visual) → Aparecen en "Nuevo"</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">2. Arrastrar a "Preparando"</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Drag & drop o click → Actualiza cliente en vivo</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">3. Marcar "Listo"</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Notificación al cliente automática</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">4. Confirmar "Entregado"</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Registra tiempo real de entrega</div>
+      
+      <div style="background: #F0F0F0; padding: 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600;">5. Gestionar (esporádico)</div>
+      <div style="margin-left: 10px; margin-bottom: 12px; color: #888;">Activar/desactivar productos, ver horarios, reportes básicos</div>
+      
+      <div style="margin-top: 16px; padding: 12px; background: #F5E6D3; border-radius: 4px; font-size: 11px; color: #666;">
+        <strong>✨ Meta:</strong> Panel extremadamente sencillo, sin configuraciones complejas
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WIREFRAMES - MOBILE -->
+<div style="position: absolute; left: 40px; top: 360px; width: 320px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px;">
+    <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 15px; color: #1a1a1a;">HOME (Mobile)</h3>
+    
+    <div style="border: 1px solid #E8E8E8; border-radius: 6px; padding: 15px; font-size: 11px; line-height: 1.6; color: #666;">
+      <div style="background: #E8E8E8; height: 120px; border-radius: 4px; margin-bottom: 12px;"></div>
+      <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px;">🔥 Menú del día</div>
+      <div style="margin-bottom: 12px;">Pollo al horno • $899</div>
+      
+      <div style="background: #E8E8E8; height: 80px; border-radius: 4px; margin-bottom: 12px;"></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div style="background: #F5F5F5; padding: 8px; border-radius: 4px; text-align: center; font-size: 10px;">Pollo</div>
+        <div style="background: #F5F5F5; padding: 8px; border-radius: 4px; text-align: center; font-size: 10px;">Carnes</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+        <div style="background: #F5F5F5; padding: 8px; border-radius: 4px; text-align: center; font-size: 10px;">Acomps</div>
+        <div style="background: #F5F5F5; padding: 8px; border-radius: 4px; text-align: center; font-size: 10px;">Bebidas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="position: absolute; left: 390px; top: 360px; width: 320px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px;">
+    <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 15px; color: #1a1a1a;">CATEGORÍA (Mobile)</h3>
+    
+    <div style="border: 1px solid #E8E8E8; border-radius: 6px; padding: 15px; font-size: 11px; line-height: 1.6; color: #666;">
+      <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">🍗 Pollo</div>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div style="background: #F5F5F5; border-radius: 4px; padding: 8px;">
+          <div style="background: #E8E8E8; height: 80px; margin-bottom: 6px; border-radius: 3px;"></div>
+          <div style="font-size: 10px; font-weight: 600;">Cuarto</div>
+          <div style="font-size: 10px; color: #999;">$599</div>
+        </div>
+        <div style="background: #F5F5F5; border-radius: 4px; padding: 8px;">
+          <div style="background: #E8E8E8; height: 80px; margin-bottom: 6px; border-radius: 3px;"></div>
+          <div style="font-size: 10px; font-weight: 600;">Entero</div>
+          <div style="font-size: 10px; color: #999;">$1,299</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="position: absolute; left: 740px; top: 360px; width: 320px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px;">
+    <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 15px; color: #1a1a1a;">DETALLE PRODUCTO</h3>
+    
+    <div style="border: 1px solid #E8E8E8; border-radius: 6px; padding: 15px; font-size: 11px; line-height: 1.6; color: #666;">
+      <div style="background: #E8E8E8; height: 140px; margin-bottom: 12px; border-radius: 4px;"></div>
+      
+      <div style="font-weight: 600; color: #1a1a1a; font-size: 14px; margin-bottom: 4px;">Pollo Entero</div>
+      <div style="color: #C75A4C; font-weight: 600; margin-bottom: 8px;">$1,299</div>
+      <div style="color: #999; margin-bottom: 12px; font-size: 10px;">Fresco, recién asado • Sin gluten</div>
+      
+      <div style="background: #F5F5F5; padding: 10px; border-radius: 4px; margin-bottom: 12px; font-size: 10px;">
+        <div style="margin-bottom: 6px;">Cantidad:</div>
+        <div style="display: flex; gap: 8px;">
+          <button style="padding: 4px 8px; background: #E8E8E8; border: none; border-radius: 3px;">−</button>
+          <div style="flex: 1; text-align: center; padding: 4px;">1</div>
+          <button style="padding: 4px 8px; background: #E8E8E8; border: none; border-radius: 3px;">+</button>
+        </div>
+      </div>
+      
+      <button style="width: 100%; padding: 10px; background: #C75A4C; color: #fff; border: none; border-radius: 4px; font-size: 12px; font-weight: 600;">Agregar al carrito</button>
+    </div>
+  </div>
+</div>
+
+<div style="position: absolute; left: 1090px; top: 360px; width: 320px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px;">
+    <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 15px; color: #1a1a1a;">CARRITO</h3>
+    
+    <div style="border: 1px solid #E8E8E8; border-radius: 6px; padding: 15px; font-size: 11px; line-height: 1.6; color: #666;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E8E8;">
+        <div>
+          <div style="font-weight: 600; color: #1a1a1a;">Pollo Entero</div>
+          <div style="color: #999; font-size: 10px;">×1</div>
+        </div>
+        <div style="font-weight: 600; color: #1a1a1a;">$1,299</div>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E8E8;">
+        <div>
+          <div style="font-weight: 600; color: #1a1a1a;">Papas</div>
+          <div style="color: #999; font-size: 10px;">×2</div>
+        </div>
+        <div style="font-weight: 600; color: #1a1a1a;">$598</div>
+      </div>
+      
+      <div style="background: #F5F5F5; padding: 10px; border-radius: 4px; margin-bottom: 12px; font-size: 10px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <div>Subtotal</div>
+          <div style="font-weight: 600;">$1,897</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; color: #999;">
+          <div>Envío</div>
+          <div>$200</div>
+        </div>
+      </div>
+      
+      <button style="width: 100%; padding: 10px; background: #C75A4C; color: #fff; border: none; border-radius: 4px; font-size: 12px; font-weight: 600;">Ir a Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL SILVINA -->
+<div style="position: absolute; left: 40px; top: 720px; width: 1370px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h3 style="font-size: 16px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">PANEL COCINA (Silvina) - Kanban Simple</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; font-size: 11px;">
+      <!-- Nuevo -->
+      <div style="background: #FFF3E0; padding: 15px; border-radius: 6px;">
+        <div style="font-weight: 600; color: #E65100; margin-bottom: 12px;">🆕 NUEVO (3)</div>
+        <div style="background: #fff; padding: 10px; border-radius: 4px; margin-bottom: 10px; border-left: 3px solid #FF6F00;">
+          <div style="font-weight: 600; color: #1a1a1a;">Pedido #1047</div>
+          <div style="color: #666; font-size: 10px; margin-bottom: 6px;">Pollo entero + papas</div>
+          <div style="color: #999; font-size: 9px;">Retiro • 12:30</div>
+        </div>
+        <div style="background: #fff; padding: 10px; border-radius: 4px; margin-bottom: 10px; border-left: 3px solid #FF6F00;">
+          <div style="font-weight: 600; color: #1a1a1a;">Pedido #1046</div>
+          <div style="color: #666; font-size: 10px; margin-bottom: 6px;">Milanesas (3) + ensalada</div>
+          <div style="color: #999; font-size: 9px;">Delivery • 12:45</div>
+        </div>
+      </div>
+      
+      <!-- Preparando -->
+      <div style="background: #E3F2FD; padding: 15px; border-radius: 6px;">
+        <div style="font-weight: 600; color: #1565C0; margin-bottom: 12px;">⏳ PREPARANDO (2)</div>
+        <div style="background: #fff; padding: 10px; border-radius: 4px; margin-bottom: 10px; border-left: 3px solid #2196F3;">
+          <div style="font-weight: 600; color: #1a1a1a;">Pedido #1045</div>
+          <div style="color: #666; font-size: 10px; margin-bottom: 6px;">Costillas + papas + bebida</div>
+          <div style="color: #999; font-size: 9px;">Retiro • 5 min</div>
+        </div>
+      </div>
+      
+      <!-- Listo -->
+      <div style="background: #E8F5E9; padding: 15px; border-radius: 6px;">
+        <div style="font-weight: 600; color: #2E7D32; margin-bottom: 12px;">✅ LISTO (1)</div>
+        <div style="background: #fff; padding: 10px; border-radius: 4px; border-left: 3px solid #4CAF50;">
+          <div style="font-weight: 600; color: #1a1a1a;">Pedido #1044</div>
+          <div style="color: #666; font-size: 10px; margin-bottom: 6px;">Pollo al horno • Retiro</div>
+          <div style="color: #999; font-size: 9px;">Notificado ✓</div>
+        </div>
+      </div>
+      
+      <!-- Entregado -->
+      <div style="background: #F3E5F5; padding: 15px; border-radius: 6px;">
+        <div style="font-weight: 600; color: #6A1B9A; margin-bottom: 12px;">📦 ENTREGADO (18)</div>
+        <div style="background: #fff; padding: 10px; border-radius: 4px; margin-bottom: 10px; border-left: 3px solid #9C27B0; opacity: 0.7;">
+          <div style="font-weight: 600; color: #1a1a1a; font-size: 10px;">Pedido #1043</div>
+          <div style="color: #999; font-size: 9px;">12:15 (hoy)</div>
+        </div>
+        <div style="background: #fff; padding: 10px; border-radius: 4px; border-left: 3px solid #9C27B0; opacity: 0.7;">
+          <div style="font-weight: 600; color: #1a1a1a; font-size: 10px;">Pedido #1042</div>
+          <div style="color: #999; font-size: 9px;">12:05 (hoy)</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 20px; padding: 12px; background: #F5F5F5; border-radius: 4px; font-size: 11px; color: #666;">
+      <strong>💡 Interacción:</strong> Drag & drop entre columnas O click en "Siguiente estado" • Actualización en vivo para cliente • Sonido/badge de notificación en pedidos nuevos
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;1450px&quot;, &quot;height&quot;: &quot;1100px&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

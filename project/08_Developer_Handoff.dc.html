@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<meta name="design_doc_mode" content="canvas">
+
+<!-- HANDOFF SUMMARY -->
+<div style="position: absolute; left: 40px; top: 40px; width: 1400px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 40px;">
+    <h1 style="font-size: 32px; font-weight: 700; margin: 0 0 10px; color: #1a1a1a;">KitchenOS - Developer Handoff</h1>
+    <p style="font-size: 13px; color: #666; margin: 0 0 30px;">Rotisería Silvina MVP • Producto digital completo listo para desarrollar</p>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 40px;">
+      <div style="background: #F5E6D3; padding: 20px; border-radius: 8px;">
+        <div style="font-size: 12px; color: #666; margin-bottom: 8px; text-transform: uppercase; font-weight: 600;">Timeline</div>
+        <div style="font-size: 18px; font-weight: 700; color: #D97757;">1-2 semanas</div>
+        <div style="font-size: 11px; color: #999; margin-top: 6px;">MVP ultra-minimalista para lanzamiento rápido</div>
+      </div>
+      
+      <div style="background: #E8F5E9; padding: 20px; border-radius: 8px;">
+        <div style="font-size: 12px; color: #666; margin-bottom: 8px; text-transform: uppercase; font-weight: 600;">Screens</div>
+        <div style="font-size: 18px; font-weight: 700; color: #4CAF50;">11 pantallas</div>
+        <div style="font-size: 11px; color: #999; margin-top: 6px;">Mobile + tablet + desktop responsive</div>
+      </div>
+      
+      <div style="background: #E3F2FD; padding: 20px; border-radius: 8px;">
+        <div style="font-size: 12px; color: #666; margin-bottom: 8px; text-transform: uppercase; font-weight: 600;">Tech Stack</div>
+        <div style="font-size: 18px; font-weight: 700; color: #2196F3;">React + Go</div>
+        <div style="font-size: 11px; color: #999; margin-top: 6px;">O Node.js si es más rápido</div>
+      </div>
+    </div>
+    
+    <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 20px; color: #1a1a1a;">📋 Deliverables Completados</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Brand & Visual Identity</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • 3 direcciones visuales exploradas<br>
+          • Paleta de colores final (primarios, secundarios, neutros, estados)<br>
+          • Tipografía (escala completa 12-32px)<br>
+          • Componentes base documentados
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Information Architecture</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • Sitemap completo (10+ secciones)<br>
+          • User Flows (Cliente, Silvina, Admin)<br>
+          • Wireframes funcionales (mobile-first)<br>
+          • Flujo de compra optimizado &lt; 60 seg
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Design System</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • Tokens (colors, spacing, typography)<br>
+          • Componentes: botones, inputs, cards, badges<br>
+          • Grid & breakpoints (320px - 1920px)<br>
+          • Estados (hover, active, disabled, error)
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ High-Fidelity Mockups</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • Home, Menú, Detalle, Carrito<br>
+          • Checkout (4 pasos)<br>
+          • Confirmación & Seguimiento<br>
+          • Responsive (mobile-first)
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Interactive Prototype</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • HTML/CSS/JS funcional<br>
+          • Flujo Home → Carrito → Checkout → Confirmación<br>
+          • Interacciones reales (agregar/quitar, cantidades)<br>
+          • Navegación completa
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Admin Panel (Silvina)</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • Kanban simple (4 columnas)<br>
+          • Drag & drop entre estados<br>
+          • Notificaciones en tiempo real<br>
+          • Gestión rápida + reportes básicos
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Database Schema</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • Users, Products, Orders, Categories<br>
+          • Settings, Payments<br>
+          • Relaciones y constraints definidas<br>
+          • Ready para PostgreSQL
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ API Specification</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • 20+ endpoints REST documentados<br>
+          • WebSocket para real-time<br>
+          • Mercado Pago integration flow<br>
+          • Error handling & status codes
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Tech Stack & Deployment</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • Frontend: React 18 + Vite<br>
+          • Backend: Go (gin) o Node.js<br>
+          • Database: PostgreSQL<br>
+          • Infrastructure: Docker + AWS/GCP
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ UX Writing & Copy</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • Botones, labels, mensajes de error<br>
+          • Confirmaciones & notificaciones<br>
+          • Tono cercano, casero, confiable<br>
+          • Sin jerga técnica
+        </div>
+      </div>
+      
+      <div style="background: #FAFAFA; padding: 16px; border-radius: 6px; border-left: 4px solid #D97757;">
+        <div style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">✓ Accessibility & Performance</div>
+        <div style="font-size: 11px; color: #666; line-height: 1.6;">
+          • WCAG AA compliance<br>
+          • Core Web Vitals targets<br>
+          • Mobile-first optimization<br>
+          • Hit targets mínimo 44px
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPLEMENTATION CHECKLIST -->
+<div style="position: absolute; left: 40px; top: 1050px; width: 1400px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 40px;">
+    <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 25px; color: #1a1a1a;">🛠️ Implementation Checklist para Desarrolladores</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+      <div>
+        <h3 style="font-size: 13px; font-weight: 600; color: #D97757; margin: 0 0 15px; text-transform: uppercase;">Semana 1: Setup + Producto</h3>
+        <div style="font-size: 11px; color: #555; line-height: 2;">
+          <div>☐ Repo setup (mono/poly, CI/CD)</div>
+          <div>☐ Database schema (PostgreSQL migration)</div>
+          <div>☐ Auth básico (admin JWT)</div>
+          <div>☐ API: Products, Categories (GET)</div>
+          <div>☐ Frontend: Home + Menu screens</div>
+          <div>☐ Product cards responsive</div>
+          <div>☐ Deploy a staging</div>
+        </div>
+      </div>
+      
+      <div>
+        <h3 style="font-size: 13px; font-weight: 600; color: #D97757; margin: 0 0 15px; text-transform: uppercase;">Semana 2: Compra + Admin</h3>
+        <div style="font-size: 11px; color: #555; line-height: 2;">
+          <div>☐ Cart logic (localStorage + API)</div>
+          <div>☐ Checkout form + validation</div>
+          <div>☐ Mercado Pago integration</div>
+          <div>☐ Orders API (POST, GET, PATCH)</div>
+          <div>☐ Admin panel (Kanban)</div>
+          <div>☐ WebSocket para real-time</div>
+          <div>☐ Testing + QA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #F5E6D3; border-radius: 8px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #2C2C2C; margin: 0 0 12px;">⚠️ Prioridades MVP (No agregar antes de launch)</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.8;">
+        ✗ Login de clientes (opcional en Fase 2)<br>
+        ✗ Historial de pedidos (guardar después)<br>
+        ✗ Búsqueda avanzada (filtros básicos solo)<br>
+        ✗ Wishlist / favoritos<br>
+        ✗ Código promocional (edición manual en Silvina ok)<br>
+        ✗ Push notifications<br>
+        ✗ Analytics complejos
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILES & ASSETS -->
+<div style="position: absolute; left: 40px; top: 1550px; width: 1400px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 40px;">
+    <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 25px; color: #1a1a1a;">📁 Files & Assets</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+      <div>
+        <h3 style="font-size: 13px; font-weight: 600; color: #1a1a1a; margin: 0 0 12px;">En esta sesión</h3>
+        <div style="font-size: 11px; color: #666; line-height: 2;">
+          📄 01_Brand_Explorations.dc.html<br>
+          📄 02_Architecture_Wireframes.dc.html<br>
+          📄 03_Design_System.dc.html<br>
+          📄 04_Mockups_Customer_Flow.dc.html<br>
+          📄 05_Interactive_Prototype.dc.html<br>
+          📄 06_Admin_Panel_Silvina.dc.html<br>
+          📄 07_Technical_Specifications.dc.html<br>
+          📄 08_Developer_Handoff.dc.html
+        </div>
+      </div>
+      
+      <div>
+        <h3 style="font-size: 13px; font-weight: 600; color: #1a1a1a; margin: 0 0 12px;">Próximos pasos</h3>
+        <div style="font-size: 11px; color: #666; line-height: 2;">
+          🎨 Componentes React (reutilizables)<br>
+          🎨 Colores + tipografía exportables<br>
+          🎨 Iconos SVG (minimalista redondeado)<br>
+          📱 Figma file (componentes)<br>
+          🔗 Prototipo interactivo en Vercel<br>
+          📖 Documentación técnica (README.md)
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 20px; padding: 16px; background: #E8F5E9; border-radius: 6px; border-left: 4px solid #4CAF50;">
+      <div style="font-size: 11px; font-weight: 600; color: #2E7D32; margin-bottom: 6px;">✓ LISTO PARA DESARROLLAR</div>
+      <div style="font-size: 11px; color: #2E7D32;">Todos los documentos están diseñados para ser leídos por desarrolladores. Incluyen especificaciones técnicas, ejemplos de código (pseudocódigo), y notas de implementación.</div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;1490px&quot;, &quot;height&quot;: &quot;1800px&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

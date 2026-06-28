@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<meta name="design_doc_mode" content="canvas">
+
+<!-- DATABASE SCHEMA -->
+<div style="position: absolute; left: 40px; top: 40px; width: 680px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 25px; color: #1a1a1a;">DATABASE SCHEMA</h2>
+    
+    <div style="margin-bottom: 25px;">
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Users</h3>
+      <div style="background: #F9F9F9; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.6; color: #555;">
+        id (PK)<br>
+        name: string<br>
+        phone: string (unique)<br>
+        email: string (optional)<br>
+        addresses: json (array)<br>
+        created_at: timestamp<br>
+        last_order: timestamp
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 25px;">
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Products</h3>
+      <div style="background: #F9F9F9; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.6; color: #555;">
+        id (PK)<br>
+        category_id (FK)<br>
+        name: string<br>
+        description: string<br>
+        price: decimal<br>
+        image_url: string<br>
+        is_active: boolean<br>
+        created_at: timestamp
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 25px;">
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Orders</h3>
+      <div style="background: #F9F9F9; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.6; color: #555;">
+        id (PK)<br>
+        user_id (FK)<br>
+        order_number: string (unique)<br>
+        status: enum (nuevo, preparando, listo, entregado)<br>
+        total: decimal<br>
+        delivery_type: enum (retiro, delivery)<br>
+        address: json (si delivery)<br>
+        scheduled_time: timestamp<br>
+        payment_method: enum (mercado_pago, efectivo)<br>
+        payment_status: enum (pending, completed)<br>
+        items: json (array de productos)<br>
+        created_at: timestamp<br>
+        completed_at: timestamp
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 25px;">
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Categories</h3>
+      <div style="background: #F9F9F9; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.6; color: #555;">
+        id (PK)<br>
+        name: string<br>
+        icon: string<br>
+        sort_order: int<br>
+        is_active: boolean
+      </div>
+    </div>
+    
+    <div>
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Settings</h3>
+      <div style="background: #F9F9F9; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.6; color: #555;">
+        id (PK)<br>
+        business_hours: json<br>
+        is_open: boolean<br>
+        delivery_zones: json<br>
+        delivery_fee: decimal<br>
+        mercado_pago_token: string (encrypted)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- API ENDPOINTS -->
+<div style="position: absolute; left: 760px; top: 40px; width: 680px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 25px; color: #1a1a1a;">REST API ENDPOINTS</h2>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #D97757; margin: 0 0 10px; text-transform: uppercase;">Products</h3>
+      <div style="background: #FEF9F3; padding: 10px; border-left: 3px solid #D97757; border-radius: 4px; font-family: monospace; font-size: 10px; line-height: 1.6; color: #555; margin-bottom: 8px;">
+        GET /api/categories<br>
+        GET /api/products?category=X<br>
+        GET /api/products/:id<br>
+        POST /api/products (admin)
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #D97757; margin: 0 0 10px; text-transform: uppercase;">Orders</h3>
+      <div style="background: #FEF9F3; padding: 10px; border-left: 3px solid #D97757; border-radius: 4px; font-family: monospace; font-size: 10px; line-height: 1.6; color: #555; margin-bottom: 8px;">
+        POST /api/orders (crear pedido)<br>
+        GET /api/orders/:id (seguimiento)<br>
+        PATCH /api/orders/:id/status (admin)<br>
+        GET /api/orders (admin, con filtros)
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #D97757; margin: 0 0 10px; text-transform: uppercase;">Payments</h3>
+      <div style="background: #FEF9F3; padding: 10px; border-left: 3px solid #D97757; border-radius: 4px; font-family: monospace; font-size: 10px; line-height: 1.6; color: #555; margin-bottom: 8px;">
+        POST /api/payments/create-preference<br>
+        POST /api/payments/webhook (MP notificaciones)<br>
+        GET /api/payments/:order_id/status
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #D97757; margin: 0 0 10px; text-transform: uppercase;">Admin</h3>
+      <div style="background: #FEF9F3; padding: 10px; border-left: 3px solid #D97757; border-radius: 4px; font-family: monospace; font-size: 10px; line-height: 1.6; color: #555; margin-bottom: 8px;">
+        GET /api/admin/dashboard<br>
+        GET /api/admin/reports<br>
+        PATCH /api/admin/settings<br>
+        POST /api/admin/products<br>
+        PATCH /api/admin/products/:id
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #D97757; margin: 0 0 10px; text-transform: uppercase;">WebSocket (Real-time)</h3>
+      <div style="background: #FEF9F3; padding: 10px; border-left: 3px solid #D97757; border-radius: 4px; font-family: monospace; font-size: 10px; line-height: 1.6; color: #555;">
+        ws://api/orders/:order_id/status<br>
+        ws://admin/orders (kitchen panel)<br>
+        • Emit: order_updated<br>
+        • Emit: order_ready
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTEGRATIONS -->
+<div style="position: absolute; left: 40px; top: 520px; width: 680px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 25px; color: #1a1a1a;">INTEGRACIONES</h2>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">Mercado Pago</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.6;">
+        • SDK: mercadopago/sdk-javascript<br>
+        • Flow: Crear preferencia → Redirigir a MP → Webhook notificación<br>
+        • Webhook URL: /api/payments/webhook<br>
+        • Status: pending → approved → completed
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">WhatsApp (Opcional)</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.6;">
+        • Notificación de pedido confirmado<br>
+        • Recordatorio cuando esté listo<br>
+        • API: twilio-go (Go backend)<br>
+        • Scope: Fase 2+
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">Google Maps</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.6;">
+        • Verificación de zona de delivery<br>
+        • Geolocalización para retiro<br>
+        • API: Google Maps JavaScript API
+      </div>
+    </div>
+    
+    <div>
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">Analytics</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.6;">
+        • Google Analytics 4<br>
+        • Tracking: conversiones, tiempo en sitio, abandono de carrito
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH STACK & PERFORMANCE -->
+<div style="position: absolute; left: 760px; top: 520px; width: 680px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 25px; color: #1a1a1a;">TECH STACK</h2>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">Frontend</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.8;">
+        • React 18<br>
+        • Vite (bundler)<br>
+        • TailwindCSS (optional, puede ser inline styles)<br>
+        • Socket.io-client (real-time)<br>
+        • Axios (HTTP client)
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">Backend</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.8;">
+        • Go (gin-gonic framework)<br>
+        • PostgreSQL<br>
+        • Redis (sesiones, cache)<br>
+        • Socket.io (real-time orders)<br>
+        • JWT (autenticación)
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">Infrastructure</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.8;">
+        • Docker (containerización)<br>
+        • AWS/Google Cloud (hosting)<br>
+        • CloudFlare (CDN)<br>
+        • Let's Encrypt (SSL)
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 12px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px;">Performance Targets</h3>
+      <div style="font-size: 11px; color: #666; line-height: 1.8;">
+        ✓ LCP: &lt; 2.5s<br>
+        ✓ FID: &lt; 100ms<br>
+        ✓ CLS: &lt; 0.1<br>
+        ✓ Home load: &lt; 2s
+      </div>
+    </div>
+    
+    <div style="padding: 12px; background: #F5E6D3; border-radius: 6px; font-size: 10px; color: #666;">
+      <strong>Alternativa lightweight:</strong> Si el equipo no puede con Go/React, considerar: Node.js (Express) + HTML5 + htmx para MVP ultra-rápido.
+    </div>
+  </div>
+</div>
+
+<!-- DEPLOYMENT & SECURITY -->
+<div style="position: absolute; left: 40px; top: 1000px; width: 1400px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 25px; color: #1a1a1a;">DEPLOYMENT & SECURITY</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+      <div>
+        <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Deployment</h3>
+        <div style="font-size: 11px; color: #555; line-height: 1.8;">
+          <strong>Dev:</strong> localhost:3000 (frontend), localhost:8080 (backend)<br><br>
+          <strong>Staging:</strong> staging.kitchenos.com.ar<br>
+          • Auto-deploy en push a rama develop<br>
+          • Base de datos separada<br><br>
+          <strong>Production:</strong> kitchenos.com.ar<br>
+          • Manual deploy con checklist<br>
+          • DB backups c/4 horas<br>
+          • Monitoring + alertas
+        </div>
+      </div>
+      
+      <div>
+        <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Security</h3>
+        <div style="font-size: 11px; color: #555; line-height: 1.8;">
+          ✓ HTTPS everywhere<br>
+          ✓ CSRF protection<br>
+          ✓ Rate limiting (IP)<br>
+          ✓ Input validation (backend)<br>
+          ✓ SQL injection prevention (prepared statements)<br>
+          ✓ XSS protection<br>
+          ✓ Admin auth: JWT + email verification<br>
+          ✓ Payment: PCI DSS compliance via MP
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;1490px&quot;, &quot;height&quot;: &quot;1250px&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

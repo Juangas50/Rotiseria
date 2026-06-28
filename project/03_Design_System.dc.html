@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<meta name="design_doc_mode" content="canvas">
+
+<!-- COLORES -->
+<div style="position: absolute; left: 40px; top: 40px; width: 800px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 25px; color: #1a1a1a;">PALETA DE COLORES</h2>
+    
+    <!-- Primarios -->
+    <div style="margin-bottom: 30px;">
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Primarios</h3>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+        <div>
+          <div style="background: #D97757; width: 100%; height: 80px; border-radius: 6px; margin-bottom: 8px;"></div>
+          <div style="font-size: 11px; font-weight: 600; color: #1a1a1a;">Terracotta</div>
+          <div style="font-size: 10px; color: #999;">#D97757</div>
+          <div style="font-size: 10px; color: #999;">HSL(11, 70%, 64%)</div>
+        </div>
+        <div>
+          <div style="background: #F5E6D3; width: 100%; height: 80px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #E8D4BF;"></div>
+          <div style="font-size: 11px; font-weight: 600; color: #1a1a1a;">Cream</div>
+          <div style="font-size: 10px; color: #999;">#F5E6D3</div>
+          <div style="font-size: 10px; color: #999;">HSL(33, 60%, 87%)</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Secundarios -->
+    <div style="margin-bottom: 30px;">
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Secundarios</h3>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+        <div>
+          <div style="background: #5B7C5B; width: 100%; height: 70px; border-radius: 6px; margin-bottom: 8px;"></div>
+          <div style="font-size: 11px; font-weight: 600; color: #1a1a1a;">Olive Green</div>
+          <div style="font-size: 10px; color: #999;">#5B7C5B</div>
+        </div>
+        <div>
+          <div style="background: #E8B84A; width: 100%; height: 70px; border-radius: 6px; margin-bottom: 8px;"></div>
+          <div style="font-size: 11px; font-weight: 600; color: #1a1a1a;">Mustard</div>
+          <div style="font-size: 10px; color: #999;">#E8B84A</div>
+        </div>
+        <div>
+          <div style="background: #2C2C2C; width: 100%; height: 70px; border-radius: 6px; margin-bottom: 8px;"></div>
+          <div style="font-size: 11px; font-weight: 600; color: #1a1a1a;">Charcoal</div>
+          <div style="font-size: 10px; color: #999;">#2C2C2C</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Neutros -->
+    <div>
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Neutros</h3>
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+        <div style="background: #FFFFFF; border: 1px solid #E8E8E8; width: 100%; height: 50px; border-radius: 4px; margin-bottom: 6px;"></div>
+        <div style="background: #F9F9F9; border: 1px solid #E8E8E8; width: 100%; height: 50px; border-radius: 4px; margin-bottom: 6px;"></div>
+        <div style="background: #F0F0F0; width: 100%; height: 50px; border-radius: 4px; margin-bottom: 6px;"></div>
+        <div style="background: #CCCCCC; width: 100%; height: 50px; border-radius: 4px; margin-bottom: 6px;"></div>
+        <div style="background: #666666; width: 100%; height: 50px; border-radius: 4px; margin-bottom: 6px;"></div>
+        <div style="font-size: 10px; color: #999; text-align: center;">White</div>
+        <div style="font-size: 10px; color: #999; text-align: center;">Off-white</div>
+        <div style="font-size: 10px; color: #999; text-align: center;">Light Gray</div>
+        <div style="font-size: 10px; color: #999; text-align: center;">Medium</div>
+        <div style="font-size: 10px; color: #999; text-align: center;">Dark Gray</div>
+      </div>
+    </div>
+    
+    <!-- Estados -->
+    <div style="margin-top: 30px; padding: 20px; background: #F9F9F9; border-radius: 6px;">
+      <h3 style="font-size: 13px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px;">Estados</h3>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size: 10px;">
+        <div>
+          <div style="background: #4CAF50; width: 100%; height: 40px; border-radius: 4px; margin-bottom: 6px;"></div>
+          <div style="font-weight: 600; color: #1a1a1a;">Success</div>
+          <div style="color: #999;">#4CAF50</div>
+        </div>
+        <div>
+          <div style="background: #FF9800; width: 100%; height: 40px; border-radius: 4px; margin-bottom: 6px;"></div>
+          <div style="font-weight: 600; color: #1a1a1a;">Warning</div>
+          <div style="color: #999;">#FF9800</div>
+        </div>
+        <div>
+          <div style="background: #F44336; width: 100%; height: 40px; border-radius: 4px; margin-bottom: 6px;"></div>
+          <div style="font-weight: 600; color: #1a1a1a;">Error</div>
+          <div style="color: #999;">#F44336</div>
+        </div>
+        <div>
+          <div style="background: #2196F3; width: 100%; height: 40px; border-radius: 4px; margin-bottom: 6px;"></div>
+          <div style="font-weight: 600; color: #1a1a1a;">Info</div>
+          <div style="color: #999;">#2196F3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPOGRAFÍA -->
+<div style="position: absolute; left: 880px; top: 40px; width: 550px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 25px; color: #1a1a1a;">TIPOGRAFÍA</h2>
+    
+    <div style="margin-bottom: 30px;">
+      <div style="font-size: 11px; font-weight: 600; color: #666; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Familias</div>
+      <div style="margin-bottom: 12px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px;">System Font (Headings)</div>
+        <div style="font-size: 11px; color: #999;">-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial</div>
+      </div>
+      <div>
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; color: #555; margin-bottom: 4px;">System Font (Body)</div>
+        <div style="font-size: 11px; color: #999;">Legible, moderna, confiable en todos los dispositivos</div>
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 30px;">
+      <div style="font-size: 11px; font-weight: 600; color: #666; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;">Escala</div>
+      <div style="margin-bottom: 10px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 32px; font-weight: 700; color: #1a1a1a; line-height: 1.1; margin-bottom: 2px;">H1: 32px / 700</div>
+        <div style="font-size: 10px; color: #999;">Hero, títulos principales</div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 24px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px;">H2: 24px / 600</div>
+        <div style="font-size: 10px; color: #999;">Subtítulos, secciones</div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px;">H3: 16px / 600</div>
+        <div style="font-size: 10px; color: #999;">Títulos de cards, botones</div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; color: #555; margin-bottom: 2px;">Body: 14px / 400</div>
+        <div style="font-size: 10px; color: #999;">Texto principal</div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12px; color: #999; margin-bottom: 2px;">Small: 12px / 400</div>
+        <div style="font-size: 10px; color: #999;">Descripciones, labels</div>
+      </div>
+    </div>
+    
+    <div style="padding: 12px; background: #F5E6D3; border-radius: 4px; font-size: 10px; color: #666;">
+      <strong>✨ Principio:</strong> Máxima legibilidad en móviles. Ningún texto menor a 12px. Peso 600+ para CTA.
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENTES: BOTONES -->
+<div style="position: absolute; left: 40px; top: 450px; width: 390px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h3 style="font-size: 16px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">BOTONES</h3>
+    
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 11px; font-weight: 600; color: #666; margin-bottom: 10px; text-transform: uppercase;">Primary</div>
+      <button style="width: 100%; padding: 14px; background: #D97757; color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 8px;">Agregar al carrito</button>
+      <button style="width: 100%; padding: 14px; background: #D97757; color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; opacity: 0.6;">Hover/Active</button>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 11px; font-weight: 600; color: #666; margin-bottom: 10px; text-transform: uppercase;">Secondary</div>
+      <button style="width: 100%; padding: 14px; background: transparent; color: #D97757; border: 2px solid #D97757; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 8px;">Cancelar</button>
+      <button style="width: 100%; padding: 14px; background: transparent; color: #D97757; border: 2px solid #D97757; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; opacity: 0.6;">Hover/Active</button>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 11px; font-weight: 600; color: #666; margin-bottom: 10px; text-transform: uppercase;">Sizes</div>
+      <button style="width: 100%; padding: 10px; background: #D97757; color: #fff; border: none; border-radius: 4px; font-size: 12px; font-weight: 600; margin-bottom: 8px;">Small</button>
+      <button style="width: 100%; padding: 14px; background: #D97757; color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Medium (Default)</button>
+      <button style="width: 100%; padding: 16px; background: #D97757; color: #fff; border: none; border-radius: 6px; font-size: 16px; font-weight: 600;">Large</button>
+    </div>
+    
+    <div style="padding: 12px; background: #F5E6D3; border-radius: 4px; font-size: 10px; color: #666;">
+      <strong>Hit target:</strong> Mínimo 44px (móvil)
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENTES: INPUTS -->
+<div style="position: absolute; left: 460px; top: 450px; width: 390px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h3 style="font-size: 16px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">INPUTS & FORMS</h3>
+    
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px;">Nombre completo</label>
+      <input type="text" placeholder="Ej: Juan García" style="width: 100%; padding: 12px; border: 1px solid #E8E8E8; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+    </div>
+    
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px;">Teléfono</label>
+      <input type="tel" placeholder="+54 9 3815 123456" style="width: 100%; padding: 12px; border: 1px solid #E8E8E8; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+    </div>
+    
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px;">Dirección (con error)</label>
+      <input type="text" placeholder="Av. Principal 123" style="width: 100%; padding: 12px; border: 2px solid #F44336; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+      <div style="font-size: 11px; color: #F44336; margin-top: 4px;">⚠️ Esta calle no existe en el área de delivery</div>
+    </div>
+    
+    <div style="margin-bottom: 16px;">
+      <label style="display: flex; align-items: center; font-size: 13px; color: #1a1a1a; cursor: pointer;">
+        <input type="checkbox" style="margin-right: 8px; width: 18px; height: 18px; cursor: pointer;">
+        Guardar dirección para próximas compras
+      </label>
+    </div>
+    
+    <div style="padding: 12px; background: #F5E6D3; border-radius: 4px; font-size: 10px; color: #666;">
+      <strong>Mobile:</strong> Font ≥ 16px (evita zoom automático)
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENTES: CARDS -->
+<div style="position: absolute; left: 880px; top: 450px; width: 550px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h3 style="font-size: 16px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">CARDS (Productos)</h3>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+      <!-- Card 1 -->
+      <div style="border: 1px solid #E8E8E8; border-radius: 8px; overflow: hidden; background: #fff;">
+        <div style="background: #E8E8E8; height: 120px; width: 100%;"></div>
+        <div style="padding: 12px;">
+          <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px; font-size: 13px;">Pollo Entero</div>
+          <div style="font-size: 12px; color: #999; margin-bottom: 8px;">Fresco • Sin gluten</div>
+          <div style="font-size: 16px; font-weight: 700; color: #D97757;">$1,299</div>
+        </div>
+      </div>
+      
+      <!-- Card 2: Con descuento -->
+      <div style="border: 1px solid #E8E8E8; border-radius: 8px; overflow: hidden; background: #fff; position: relative;">
+        <div style="position: absolute; top: 8px; right: 8px; background: #D97757; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 600;">-15%</div>
+        <div style="background: #E8E8E8; height: 120px; width: 100%;"></div>
+        <div style="padding: 12px;">
+          <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px; font-size: 13px;">Milanesas (3)</div>
+          <div style="font-size: 12px; color: #999; margin-bottom: 8px;">Recién frita</div>
+          <div>
+            <span style="font-size: 14px; font-weight: 700; color: #D97757;">$649</span>
+            <span style="font-size: 12px; color: #999; margin-left: 8px; text-decoration: line-through;">$765</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="padding: 12px; background: #F5E6D3; border-radius: 4px; font-size: 10px; color: #666;">
+      <strong>Grid:</strong> 2 columnas móvil, 4 en desktop • Foto siempre • Nombre + descripción + precio
+    </div>
+  </div>
+</div>
+
+<!-- SPACING & GRID -->
+<div style="position: absolute; left: 40px; top: 920px; width: 1390px;">
+  <div style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px;">
+    <h3 style="font-size: 16px; font-weight: 600; margin: 0 0 20px; color: #1a1a1a;">SPACING & GRID</h3>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px;">
+      <div>
+        <h4 style="font-size: 12px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase;">Scale</h4>
+        <div style="font-size: 11px; line-height: 1.8; color: #555;">
+          <div><span style="font-weight: 600;">4px</span> - Micro</div>
+          <div><span style="font-weight: 600;">8px</span> - Small</div>
+          <div><span style="font-weight: 600;">12px</span> - Regular</div>
+          <div><span style="font-weight: 600;">16px</span> - Medium</div>
+          <div><span style="font-weight: 600;">24px</span> - Large</div>
+          <div><span style="font-weight: 600;">32px</span> - XL</div>
+          <div><span style="font-weight: 600;">48px</span> - XXL</div>
+        </div>
+      </div>
+      
+      <div>
+        <h4 style="font-size: 12px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase;">Breakpoints</h4>
+        <div style="font-size: 11px; line-height: 1.8; color: #555;">
+          <div><span style="font-weight: 600;">320px</span> - Mobile (small)</div>
+          <div><span style="font-weight: 600;">375px</span> - Mobile (standard)</div>
+          <div><span style="font-weight: 600;">768px</span> - Tablet</div>
+          <div><span style="font-weight: 600;">1024px</span> - Desktop small</div>
+          <div><span style="font-weight: 600;">1280px</span> - Desktop</div>
+          <div><span style="font-weight: 600;">1920px</span> - Desktop XL</div>
+        </div>
+      </div>
+      
+      <div>
+        <h4 style="font-size: 12px; font-weight: 600; color: #666; margin: 0 0 12px; text-transform: uppercase;">Sombras</h4>
+        <div style="font-size: 11px; line-height: 1.8; color: #555;">
+          <div><span style="font-weight: 600;">Subtle</span><br/>0 1px 3px rgba(0,0,0,0.08)</div>
+          <div><span style="font-weight: 600;">Card</span><br/>0 2px 8px rgba(0,0,0,0.08)</div>
+          <div><span style="font-weight: 600;">Elevated</span><br/>0 4px 12px rgba(0,0,0,0.12)</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 20px; padding: 12px; background: #F5E6D3; border-radius: 4px; font-size: 10px; color: #666;">
+      <strong>Principio:</strong> Espaciado consistente = diseño predecible • Mobile-first • Márgenes laterales: 16px (móvil), 32px (tablet+)
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;1490px&quot;, &quot;height&quot;: &quot;1150px&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

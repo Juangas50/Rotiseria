@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<meta name="design_doc_mode" content="canvas">
+
+<!-- HOME MOBILE -->
+<div style="position: absolute; left: 40px; top: 40px; width: 375px;">
+  <div style="background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow: hidden;">
+    <!-- Status bar simulation -->
+    <div style="background: #2C2C2C; color: #fff; padding: 8px 16px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;">
+      <span>9:41</span>
+      <span>📶 📡 🔋</span>
+    </div>
+    
+    <!-- Header -->
+    <div style="background: #F5E6D3; padding: 16px; border-bottom: 1px solid #E8D4BF;">
+      <div style="font-size: 24px; font-weight: 700; color: #2C2C2C; margin-bottom: 2px;">Silvina</div>
+      <div style="font-size: 12px; color: #666;">Rotisería Casera • Luque, Córdoba</div>
+    </div>
+    
+    <!-- Hero: Menú del día -->
+    <div style="background: linear-gradient(135deg, #D97757 0%, #C75A4C 100%); padding: 24px 16px; text-align: center;">
+      <div style="font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 8px;">🔥 Especial hoy</div>
+      <div style="font-size: 16px; color: #fff; margin-bottom: 4px; font-weight: 600;">Pollo al horno + papas</div>
+      <div style="font-size: 13px; color: rgba(255,255,255,0.9); margin-bottom: 12px;">Recién asado esta mañana</div>
+      <button style="background: #fff; color: #D97757; padding: 10px 24px; border: none; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer;">Ver menú completo</button>
+    </div>
+    
+    <!-- Categorías -->
+    <div style="padding: 20px 16px;">
+      <div style="font-size: 12px; font-weight: 600; color: #666; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;">Categorías</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+        <button style="padding: 12px; background: #F5E6D3; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; color: #2C2C2C; cursor: pointer;">🍗 Pollo</button>
+        <button style="padding: 12px; background: #F5E6D3; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; color: #2C2C2C; cursor: pointer;">🥩 Carnes</button>
+        <button style="padding: 12px; background: #F5E6D3; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; color: #2C2C2C; cursor: pointer;">🥔 Acompañamientos</button>
+        <button style="padding: 12px; background: #F5E6D3; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; color: #2C2C2C; cursor: pointer;">🥤 Bebidas</button>
+      </div>
+    </div>
+    
+    <!-- Productos destacados -->
+    <div style="padding: 0 16px 16px;">
+      <div style="font-size: 12px; font-weight: 600; color: #666; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;">Lo más pedido</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div style="border: 1px solid #E8E8E8; border-radius: 8px; overflow: hidden;">
+          <div style="background: #E8E8E8; height: 100px;"></div>
+          <div style="padding: 10px;">
+            <div style="font-weight: 600; color: #1a1a1a; font-size: 12px; margin-bottom: 2px;">Pollo Entero</div>
+            <div style="font-size: 11px; color: #999; margin-bottom: 6px;">Fresco</div>
+            <div style="color: #D97757; font-weight: 700; font-size: 14px;">$1,299</div>
+          </div>
+        </div>
+        <div style="border: 1px solid #E8E8E8; border-radius: 8px; overflow: hidden; position: relative;">
+          <div style="position: absolute; top: 6px; right: 6px; background: #D97757; color: #fff; padding: 3px 6px; border-radius: 3px; font-size: 9px; font-weight: 600;">-20%</div>
+          <div style="background: #E8E8E8; height: 100px;"></div>
+          <div style="padding: 10px;">
+            <div style="font-weight: 600; color: #1a1a1a; font-size: 12px; margin-bottom: 2px;">Milanesas (3)</div>
+            <div style="font-size: 11px; color: #999; margin-bottom: 6px;">Recién frita</div>
+            <div style="color: #D97757; font-weight: 700; font-size: 14px;">$519 <span style="text-decoration: line-through; color: #999; font-size: 12px;">$649</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom nav -->
+    <div style="border-top: 1px solid #E8E8E8; padding: 12px 16px; display: flex; justify-content: space-around; font-size: 11px; color: #666;">
+      <div style="text-align: center; cursor: pointer;">
+        <div style="font-size: 18px; margin-bottom: 2px;">🏠</div>
+        <div>Home</div>
+      </div>
+      <div style="text-align: center; cursor: pointer;">
+        <div style="font-size: 18px; margin-bottom: 2px;">🔍</div>
+        <div>Buscar</div>
+      </div>
+      <div style="text-align: center; cursor: pointer; position: relative;">
+        <div style="font-size: 18px; margin-bottom: 2px;">🛒</div>
+        <div>Carrito</div>
+        <div style="position: absolute; top: 0; right: 10px; background: #D97757; color: #fff; width: 20px; height: 20px; border-radius: 50%; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 600;">2</div>
+      </div>
+      <div style="text-align: center; cursor: pointer;">
+        <div style="font-size: 18px; margin-bottom: 2px;">👤</div>
+        <div>Cuenta</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARRITO MOBILE -->
+<div style="position: absolute; left: 455px; top: 40px; width: 375px;">
+  <div style="background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow: hidden;">
+    <!-- Status bar -->
+    <div style="background: #2C2C2C; color: #fff; padding: 8px 16px; font-size: 12px; display: flex; justify-content: space-between;">
+      <span>9:43</span>
+      <span>📶 📡 🔋</span>
+    </div>
+    
+    <!-- Header -->
+    <div style="background: #F5E6D3; padding: 16px; border-bottom: 1px solid #E8D4BF; display: flex; align-items: center; gap: 10px;">
+      <div style="font-size: 16px; cursor: pointer;">←</div>
+      <div style="font-size: 18px; font-weight: 700; color: #2C2C2C;">Tu carrito</div>
+    </div>
+    
+    <!-- Items -->
+    <div style="padding: 16px;">
+      <div style="display: flex; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E8E8;">
+        <div style="background: #E8E8E8; width: 60px; height: 60px; border-radius: 6px; flex-shrink: 0;"></div>
+        <div style="flex: 1;">
+          <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px;">Pollo Entero</div>
+          <div style="font-size: 12px; color: #999; margin-bottom: 8px;">$1,299 c/u</div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button style="width: 24px; height: 24px; border: 1px solid #E8E8E8; background: #fff; border-radius: 3px; font-size: 12px; cursor: pointer;">−</button>
+            <div style="width: 30px; text-align: center;">1</div>
+            <button style="width: 24px; height: 24px; border: 1px solid #E8E8E8; background: #fff; border-radius: 3px; font-size: 12px; cursor: pointer;">+</button>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-weight: 700; color: #D97757; font-size: 14px;">$1,299</div>
+          <button style="background: none; border: none; color: #999; font-size: 11px; cursor: pointer; margin-top: 6px;">Eliminar</button>
+        </div>
+      </div>
+      
+      <div style="display: flex; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E8E8;">
+        <div style="background: #E8E8E8; width: 60px; height: 60px; border-radius: 6px; flex-shrink: 0;"></div>
+        <div style="flex: 1;">
+          <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px;">Papas Caseras</div>
+          <div style="font-size: 12px; color: #999; margin-bottom: 8px;">$299 c/u</div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button style="width: 24px; height: 24px; border: 1px solid #E8E8E8; background: #fff; border-radius: 3px; font-size: 12px; cursor: pointer;">−</button>
+            <div style="width: 30px; text-align: center;">2</div>
+            <button style="width: 24px; height: 24px; border: 1px solid #E8E8E8; background: #fff; border-radius: 3px; font-size: 12px; cursor: pointer;">+</button>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-weight: 700; color: #D97757; font-size: 14px;">$598</div>
+          <button style="background: none; border: none; color: #999; font-size: 11px; cursor: pointer; margin-top: 6px;">Eliminar</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Resumen -->
+    <div style="padding: 16px; background: #F9F9F9; border-top: 1px solid #E8E8E8; border-bottom: 1px solid #E8E8E8;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px;">
+        <span style="color: #666;">Subtotal</span>
+        <span style="font-weight: 600; color: #1a1a1a;">$1,897</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px;">
+        <span style="color: #666;">Envío</span>
+        <span style="font-weight: 600; color: #1a1a1a;">$200</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid #E8E8E8; font-size: 16px; font-weight: 700;">
+        <span>Total</span>
+        <span style="color: #D97757;">$2,097</span>
+      </div>
+    </div>
+    
+    <!-- CTA -->
+    <div style="padding: 16px;">
+      <button style="width: 100%; padding: 14px; background: #D97757; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 8px;">Ir a checkout</button>
+      <button style="width: 100%; padding: 14px; background: #F5E6D3; color: #2C2C2C; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Seguir comprando</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MOBILE -->
+<div style="position: absolute; left: 870px; top: 40px; width: 375px;">
+  <div style="background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow: hidden;">
+    <!-- Status bar -->
+    <div style="background: #2C2C2C; color: #fff; padding: 8px 16px; font-size: 12px; display: flex; justify-content: space-between;">
+      <span>9:45</span>
+      <span>📶 📡 🔋</span>
+    </div>
+    
+    <!-- Header -->
+    <div style="background: #F5E6D3; padding: 16px; border-bottom: 1px solid #E8D4BF; display: flex; align-items: center; gap: 10px;">
+      <div style="font-size: 16px; cursor: pointer;">←</div>
+      <div style="font-size: 16px; font-weight: 700; color: #2C2C2C;">Checkout</div>
+    </div>
+    
+    <!-- Form -->
+    <div style="padding: 16px;">
+      <!-- Nombre -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px;">Nombre completo *</label>
+        <input type="text" placeholder="Tu nombre" style="width: 100%; padding: 12px; border: 1px solid #E8E8E8; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+      </div>
+      
+      <!-- Teléfono -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px;">Teléfono *</label>
+        <input type="tel" placeholder="+54 9 3815 123456" style="width: 100%; padding: 12px; border: 1px solid #E8E8E8; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+      </div>
+      
+      <!-- Retiro vs Delivery -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">¿Cómo recibes? *</label>
+        <div style="display: flex; gap: 8px;">
+          <label style="flex: 1; display: flex; align-items: center; padding: 12px; border: 2px solid #D97757; background: #FEF9F3; border-radius: 6px; cursor: pointer; font-weight: 600; color: #D97757; font-size: 13px;">
+            <input type="radio" name="delivery" style="margin-right: 8px;">
+            Retiro
+          </label>
+          <label style="flex: 1; display: flex; align-items: center; padding: 12px; border: 2px solid #E8E8E8; border-radius: 6px; cursor: pointer; font-weight: 600; color: #666; font-size: 13px;">
+            <input type="radio" name="delivery" style="margin-right: 8px;">
+            Delivery
+          </label>
+        </div>
+      </div>
+      
+      <!-- Horario (si retiro) -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px;">Horario de retiro *</label>
+        <select style="width: 100%; padding: 12px; border: 1px solid #E8E8E8; border-radius: 6px; font-size: 14px; box-sizing: border-box;">
+          <option>12:30</option>
+          <option>12:45</option>
+          <option>13:00</option>
+          <option>13:15</option>
+        </select>
+      </div>
+      
+      <!-- Método de pago -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Método de pago *</label>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label style="display: flex; align-items: center; padding: 12px; border: 2px solid #E8E8E8; border-radius: 6px; cursor: pointer; font-size: 13px;">
+            <input type="radio" name="payment" style="margin-right: 8px;">
+            💳 Mercado Pago (online)
+          </label>
+          <label style="display: flex; align-items: center; padding: 12px; border: 2px solid #E8E8E8; border-radius: 6px; cursor: pointer; font-size: 13px;">
+            <input type="radio" name="payment" style="margin-right: 8px;">
+            💵 Efectivo (al retirar)
+          </label>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CTA -->
+    <div style="padding: 16px; border-top: 1px solid #E8E8E8;">
+      <button style="width: 100%; padding: 14px; background: #D97757; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">Confirmar pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- PEDIDO CONFIRMADO MOBILE -->
+<div style="position: absolute; left: 1285px; top: 40px; width: 375px;">
+  <div style="background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow: hidden;">
+    <!-- Status bar -->
+    <div style="background: #2C2C2C; color: #fff; padding: 8px 16px; font-size: 12px; display: flex; justify-content: space-between;">
+      <span>9:47</span>
+      <span>📶 📡 🔋</span>
+    </div>
+    
+    <!-- Success -->
+    <div style="background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%); padding: 40px 16px; text-align: center; color: #fff;">
+      <div style="font-size: 56px; margin-bottom: 12px;">✓</div>
+      <div style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">¡Pedido confirmado!</div>
+      <div style="font-size: 13px; opacity: 0.9;">Tu comida está siendo preparada</div>
+    </div>
+    
+    <!-- Detalles -->
+    <div style="padding: 20px 16px;">
+      <div style="background: #F9F9F9; padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+        <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Número de pedido</div>
+        <div style="font-size: 28px; font-weight: 700; color: #D97757; font-family: monospace;">#1047</div>
+      </div>
+      
+      <div style="padding: 12px; background: #E8F5E9; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #4CAF50;">
+        <div style="font-size: 12px; font-weight: 600; color: #2E7D32; margin-bottom: 4px;">⏱️ Hora estimada</div>
+        <div style="font-size: 14px; color: #2E7D32; font-weight: 600;">12:30 (18 minutos)</div>
+      </div>
+      
+      <div style="padding: 12px; background: #FFF3E0; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #FF9800;">
+        <div style="font-size: 12px; font-weight: 600; color: #E65100; margin-bottom: 4px;">📍 Retiro en local</div>
+        <div style="font-size: 13px; color: #E65100;">Av. Principal 123, Luque</div>
+      </div>
+      
+      <div style="border-top: 1px solid #E8E8E8; padding-top: 12px; margin-bottom: 16px;">
+        <div style="font-size: 12px; color: #666; margin-bottom: 8px;">Resumen:</div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 13px;">
+          <span style="color: #666;">Pollo Entero × 1</span>
+          <span style="font-weight: 600;">$1,299</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+          <span style="color: #666;">Papas × 2</span>
+          <span style="font-weight: 600;">$598</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid #E8E8E8; font-weight: 700; font-size: 14px;">
+          <span>Total</span>
+          <span style="color: #D97757;">$2,097</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CTAs -->
+    <div style="padding: 16px; border-top: 1px solid #E8E8E8; display: flex; gap: 8px;">
+      <button style="flex: 1; padding: 12px; background: #D97757; color: #fff; border: none; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer;">Compartir</button>
+      <button style="flex: 1; padding: 12px; background: #F5E6D3; color: #2C2C2C; border: none; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer;">Home</button>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;1710px&quot;, &quot;height&quot;: &quot;900px&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

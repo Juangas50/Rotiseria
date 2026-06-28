@@ -1,0 +1,10 @@
+.menu-section {
+  margin-bottom: var(--space-lg);
+}
+
+.menu-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-gray-dark);
+  margin-bottom: var(--space-md);
+}

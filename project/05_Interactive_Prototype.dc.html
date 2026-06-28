@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitchenOS - Rotisería Silvina</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; }
+  
+  .phone-frame {
+    width: 375px;
+    height: 812px;
+    background: #fff;
+    border-radius: 40px;
+    border: 12px solid #2c2c2c;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    margin: 20px auto;
+  }
+  
+  .status-bar {
+    background: #2c2c2c;
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    display: none;
+  }
+  
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .header {
+    background: #F5E6D3;
+    padding: 16px;
+    border-bottom: 1px solid #E8D4BF;
+  }
+  
+  .header-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2C2C2C;
+    margin-bottom: 2px;
+  }
+  
+  .header-subtitle {
+    font-size: 12px;
+    color: #666;
+  }
+  
+  .header-back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+  
+  .header-back button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  
+  .hero {
+    background: linear-gradient(135deg, #D97757 0%, #C75A4C 100%);
+    padding: 24px 16px;
+    text-align: center;
+    border-radius: 8px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  
+  .hero h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  
+  .hero p {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  
+  .hero button {
+    background: #fff;
+    color: #D97757;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .btn-category {
+    padding: 12px;
+    background: #F5E6D3;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2C2C2C;
+    cursor: pointer;
+  }
+  
+  .products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .product-card {
+    border: 1px solid #E8E8E8;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  
+  .product-image {
+    background: #E8E8E8;
+    height: 100px;
+    width: 100%;
+  }
+  
+  .product-info {
+    padding: 10px;
+  }
+  
+  .product-name {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  
+  .product-desc {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  
+  .product-price {
+    color: #D97757;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  
+  .badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #D97757;
+    color: #fff;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+  
+  .form-group {
+    margin-bottom: 16px;
+  }
+  
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+  
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8E8E8;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  
+  .radio-group {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .radio-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 2px solid #E8E8E8;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    font-size: 13px;
+  }
+  
+  .radio-option input {
+    margin-right: 8px;
+    width: auto;
+  }
+  
+  .radio-option.selected {
+    border-color: #D97757;
+    background: #FEF9F3;
+    color: #D97757;
+  }
+  
+  .cart-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E8E8E8;
+  }
+  
+  .cart-image {
+    background: #E8E8E8;
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  
+  .cart-details {
+    flex: 1;
+  }
+  
+  .cart-name {
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+  
+  .cart-price {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  
+  .quantity-control {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .quantity-control button {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #E8E8E8;
+    background: #fff;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  .cart-total {
+    text-align: right;
+  }
+  
+  .cart-total-price {
+    font-weight: 700;
+    color: #D97757;
+    font-size: 14px;
+  }
+  
+  .remove-btn {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  
+  .summary {
+    padding: 16px;
+    background: #F9F9F9;
+    border-top: 1px solid #E8E8E8;
+    border-bottom: 1px solid #E8E8E8;
+  }
+  
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #E8E8E8;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  .summary-total .total-price {
+    color: #D97757;
+  }
+  
+  .success-box {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+    padding: 40px 16px;
+    text-align: center;
+    color: #fff;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .success-icon {
+    font-size: 56px;
+    margin-bottom: 12px;
+  }
+  
+  .success-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  
+  .success-subtitle {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  
+  .order-details {
+    background: #F9F9F9;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  
+  .order-number {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  
+  .order-number-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #D97757;
+    font-family: monospace;
+  }
+  
+  .info-box {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border-left: 4px solid;
+  }
+  
+  .info-box.success {
+    background: #E8F5E9;
+    border-color: #4CAF50;
+  }
+  
+  .info-box.warning {
+    background: #FFF3E0;
+    border-color: #FF9800;
+  }
+  
+  .info-box-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .info-box-text {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .info-box.success .info-box-title,
+  .info-box.success .info-box-text {
+    color: #2E7D32;
+  }
+  
+  .info-box.warning .info-box-title,
+  .info-box.warning .info-box-text {
+    color: #E65100;
+  }
+  
+  .footer {
+    border-top: 1px solid #E8E8E8;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 11px;
+    color: #666;
+  }
+  
+  .nav-item {
+    text-align: center;
+    cursor: pointer;
+  }
+  
+  .nav-icon {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  
+  .nav-badge {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    background: #D97757;
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+  
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: #D97757;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  
+  .btn-secondary {
+    width: 100%;
+    padding: 14px;
+    background: #F5E6D3;
+    color: #2C2C2C;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .ctas {
+    padding: 16px;
+    border-top: 1px solid #E8E8E8;
+    display: flex;
+    gap: 8px;
+  }
+  
+  .ctas-half {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  .ctas-half.primary {
+    background: #D97757;
+    color: #fff;
+  }
+  
+  .ctas-half.secondary {
+    background: #F5E6D3;
+    color: #2C2C2C;
+  }
+</style>
+</helmet>
+
+<div class="phone-frame">
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 📡 🔋</span>
+  </div>
+  
+  <!-- HOME SCREEN -->
+  <div class="screen active" id="home">
+    <div class="header">
+      <div class="header-title">Silvina</div>
+      <div class="header-subtitle">Rotisería Casera • Luque, Córdoba</div>
+    </div>
+    
+    <div class="content">
+      <div class="hero">
+        <h2>🔥 Especial hoy</h2>
+        <p>Pollo al horno + papas</p>
+        <p style="margin-bottom: 12px;">Recién asado esta mañana</p>
+        <button onclick="goToScreen('menu')">Ver menú completo</button>
+      </div>
+      
+      <div style="font-size: 12px; font-weight: 600; color: #666; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;">Categorías</div>
+      <div class="grid-2">
+        <button class="btn-category" onclick="goToScreen('menu')">🍗 Pollo</button>
+        <button class="btn-category" onclick="goToScreen('menu')">🥩 Carnes</button>
+        <button class="btn-category" onclick="goToScreen('menu')">🥔 Acompañamientos</button>
+        <button class="btn-category" onclick="goToScreen('menu')">🥤 Bebidas</button>
+      </div>
+      
+      <div style="font-size: 12px; font-weight: 600; color: #666; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;">Lo más pedido</div>
+      <div class="products">
+        <div class="product-card" onclick="addToCart('Pollo Entero', 1299); goToScreen('cart');">
+          <div class="product-image"></div>
+          <div class="product-info">
+            <div class="product-name">Pollo Entero</div>
+            <div class="product-desc">Fresco</div>
+            <div class="product-price">$1,299</div>
+          </div>
+        </div>
+        <div class="product-card" onclick="addToCart('Milanesas (3)', 519); goToScreen('cart');" style="position: relative;">
+          <div class="badge">-20%</div>
+          <div class="product-image"></div>
+          <div class="product-info">
+            <div class="product-name">Milanesas (3)</div>
+            <div class="product-desc">Recién frita</div>
+            <div class="product-price">$519 <span style="text-decoration: line-through; color: #999; font-size: 12px;">$649</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <div class="nav-item">
+        <div class="nav-icon">🏠</div>
+        <div>Home</div>
+      </div>
+      <div class="nav-item" onclick="goToScreen('menu')">
+        <div class="nav-icon">🔍</div>
+        <div>Buscar</div>
+      </div>
+      <div class="nav-item" onclick="goToScreen('cart')" style="position: relative;">
+        <div class="nav-icon">🛒</div>
+        <div>Carrito</div>
+        <div class="nav-badge" id="cart-badge" style="display: none;">0</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">👤</div>
+        <div>Cuenta</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- MENU SCREEN -->
+  <div class="screen" id="menu">
+    <div class="header header-back">
+      <button onclick="goToScreen('home')">←</button>
+      <div style="font-size: 18px; font-weight: 700; color: #2C2C2C;">Menú</div>
+    </div>
+    
+    <div class="content">
+      <div style="font-size: 12px; font-weight: 600; color: #666; margin-bottom: 12px;">🍗 POLLO</div>
+      <div class="products">
+        <div class="product-card" onclick="addToCart('Cuarto de pollo', 599); goToScreen('cart');">
+          <div class="product-image"></div>
+          <div class="product-info">
+            <div class="product-name">Cuarto</div>
+            <div class="product-desc">Fresco</div>
+            <div class="product-price">$599</div>
+          </div>
+        </div>
+        <div class="product-card" onclick="addToCart('Pollo Entero', 1299); goToScreen('cart');">
+          <div class="product-image"></div>
+          <div class="product-info">
+            <div class="product-name">Entero</div>
+            <div class="product-desc">Fresco</div>
+            <div class="product-price">$1,299</div>
+          </div>
+        </div>
+      </div>
+      
+      <div style="font-size: 12px; font-weight: 600; color: #666; margin: 20px 0 12px;">🥔 ACOMPAÑAMIENTOS</div>
+      <div class="products">
+        <div class="product-card" onclick="addToCart('Papas Caseras', 299); goToScreen('cart');">
+          <div class="product-image"></div>
+          <div class="product-info">
+            <div class="product-name">Papas</div>
+            <div class="product-desc">Caseras</div>
+            <div class="product-price">$299</div>
+          </div>
+        </div>
+        <div class="product-card" onclick="addToCart('Ensalada', 199); goToScreen('cart');">
+          <div class="product-image"></div>
+          <div class="product-info">
+            <div class="product-name">Ensalada</div>
+            <div class="product-desc">Fresca</div>
+            <div class="product-price">$199</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer" style="position: sticky; bottom: 0; background: #fff;">
+      <div class="nav-item">
+        <div class="nav-icon">🏠</div>
+        <div>Home</div>
+      </div>
+      <div class="nav-item active">
+        <div class="nav-icon">🔍</div>
+        <div>Buscar</div>
+      </div>
+      <div class="nav-item" onclick="goToScreen('cart')" style="position: relative;">
+        <div class="nav-icon">🛒</div>
+        <div>Carrito</div>
+        <div class="nav-badge" id="cart-badge-2" style="display: none;">0</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">👤</div>
+        <div>Cuenta</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- CARRITO SCREEN -->
+  <div class="screen" id="cart">
+    <div class="header header-back">
+      <button onclick="goToScreen('home')">←</button>
+      <div style="font-size: 18px; font-weight: 700; color: #2C2C2C;">Tu carrito</div>
+    </div>
+    
+    <div class="content" style="flex-grow: 1;">
+      <div id="cart-items"></div>
+    </div>
+    
+    <div class="summary">
+      <div class="summary-row">
+        <span style="color: #666;">Subtotal</span>
+        <span style="font-weight: 600; color: #1a1a1a;" id="subtotal">$0</span>
+      </div>
+      <div class="summary-row">
+        <span style="color: #666;">Envío</span>
+        <span style="font-weight: 600; color: #1a1a1a;">$200</span>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span class="total-price" id="total">$0</span>
+      </div>
+    </div>
+    
+    <div style="padding: 16px;">
+      <button class="btn-primary" onclick="goToScreen('checkout')">Ir a checkout</button>
+      <button class="btn-secondary" onclick="goToScreen('home')">Seguir comprando</button>
+    </div>
+  </div>
+  
+  <!-- CHECKOUT SCREEN -->
+  <div class="screen" id="checkout">
+    <div class="header header-back">
+      <button onclick="goToScreen('cart')">←</button>
+      <div style="font-size: 16px; font-weight: 700; color: #2C2C2C;">Checkout</div>
+    </div>
+    
+    <div class="content">
+      <div class="form-group">
+        <label>Nombre completo *</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      
+      <div class="form-group">
+        <label>Teléfono *</label>
+        <input type="tel" placeholder="+54 9 3815 123456">
+      </div>
+      
+      <div class="form-group">
+        <label>¿Cómo recibes? *</label>
+        <div class="radio-group">
+          <label class="radio-option selected" onclick="selectDelivery(this)">
+            <input type="radio" name="delivery" checked>
+            Retiro
+          </label>
+          <label class="radio-option" onclick="selectDelivery(this)">
+            <input type="radio" name="delivery">
+            Delivery
+          </label>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Horario de retiro *</label>
+        <select>
+          <option>12:30</option>
+          <option>12:45</option>
+          <option>13:00</option>
+          <option>13:15</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>Método de pago *</label>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label class="radio-option">
+            <input type="radio" name="payment">
+            💳 Mercado Pago (online)
+          </label>
+          <label class="radio-option selected">
+            <input type="radio" name="payment" checked>
+            💵 Efectivo (al retirar)
+          </label>
+        </div>
+      </div>
+    </div>
+    
+    <div style="padding: 16px; border-top: 1px solid #E8E8E8;">
+      <button class="btn-primary" onclick="goToScreen('success')">Confirmar pedido</button>
+    </div>
+  </div>
+  
+  <!-- SUCCESS SCREEN -->
+  <div class="screen" id="success">
+    <div class="content">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <div class="success-title">¡Pedido confirmado!</div>
+        <div class="success-subtitle">Tu comida está siendo preparada</div>
+      </div>
+      
+      <div class="order-details">
+        <div class="order-number">Número de pedido</div>
+        <div class="order-number-value">#1047</div>
+      </div>
+      
+      <div class="info-box success">
+        <div class="info-box-title">⏱️ Hora estimada</div>
+        <div class="info-box-text">12:30 (18 minutos)</div>
+      </div>
+      
+      <div class="info-box warning">
+        <div class="info-box-title">📍 Retiro en local</div>
+        <div class="info-box-text">Av. Principal 123, Luque</div>
+      </div>
+      
+      <div style="border-top: 1px solid #E8E8E8; padding-top: 12px; margin-bottom: 16px;">
+        <div style="font-size: 12px; color: #666; margin-bottom: 8px;">Resumen:</div>
+        <div id="success-summary"></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid #E8E8E8; font-weight: 700; font-size: 14px;">
+          <span>Total</span>
+          <span style="color: #D97757;" id="success-total">$0</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ctas">
+      <button class="ctas-half primary" onclick="shareOrder()">Compartir</button>
+      <button class="ctas-half secondary" onclick="goToScreen('home')">Home</button>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;400px&quot;, &quot;height&quot;: &quot;900px&quot;}}">
+class Component extends DCLogic {
+  state = {
+    cart: [],
+    currentScreen: 'home'
+  };
+  
+  goToScreen(screenName) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenName).classList.add('active');
+    this.state.currentScreen = screenName;
+  }
+  
+  addToCart(name, price) {
+    const existing = this.state.cart.find(item => item.name === name);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      this.state.cart.push({ name, price, quantity: 1 });
+    }
+    this.updateCart();
+    this.updateBadge();
+  }
+  
+  updateCart() {
+    const cartItems = document.getElementById('cart-items');
+    if (!cartItems) return;
+    
+    cartItems.innerHTML = this.state.cart.map((item, index) => `
+      <div style="display: flex; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #E8E8E8;">
+        <div style="background: #E8E8E8; width: 60px; height: 60px; border-radius: 6px; flex-shrink: 0;"></div>
+        <div style="flex: 1;">
+          <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 4px;">${item.name}</div>
+          <div style="font-size: 12px; color: #999; margin-bottom: 8px;">$${item.price} c/u</div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button style="width: 24px; height: 24px; border: 1px solid #E8E8E8; background: #fff; border-radius: 3px; font-size: 12px; cursor: pointer;" onclick="window.decreaseQty(${index})">−</button>
+            <div style="width: 30px; text-align: center;">${item.quantity}</div>
+            <button style="width: 24px; height: 24px; border: 1px solid #E8E8E8; background: #fff; border-radius: 3px; font-size: 12px; cursor: pointer;" onclick="window.increaseQty(${index})">+</button>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-weight: 700; color: #D97757; font-size: 14px;">$${item.price * item.quantity}</div>
+          <button style="background: none; border: none; color: #999; font-size: 11px; cursor: pointer; margin-top: 6px;" onclick="window.removeFromCart(${index})">Eliminar</button>
+        </div>
+      </div>
+    `).join('');
+    
+    const subtotal = this.state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const total = subtotal + 200;
+    document.getElementById('subtotal').textContent = `$${subtotal}`;
+    document.getElementById('total').textContent = `$${total}`;
+    
+    const summaryHtml = this.state.cart.map(item => `
+      <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 13px;">
+        <span style="color: #666;">${item.name} × ${item.quantity}</span>
+        <span style="font-weight: 600;">$${item.price * item.quantity}</span>
+      </div>
+    `).join('');
+    
+    const successSummary = document.getElementById('success-summary');
+    if (successSummary) {
+      successSummary.innerHTML = summaryHtml;
+      document.getElementById('success-total').textContent = `$${total}`;
+    }
+  }
+  
+  updateBadge() {
+    const count = this.state.cart.reduce((sum, item) => sum + item.quantity, 0);
+    const badge = document.getElementById('cart-badge');
+    const badge2 = document.getElementById('cart-badge-2');
+    if (badge) {
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'flex' : 'none';
+    }
+    if (badge2) {
+      badge2.textContent = count;
+      badge2.style.display = count > 0 ? 'flex' : 'none';
+    }
+  }
+  
+  renderVals() {
+    return {
+      goToScreen: (screenName) => this.goToScreen(screenName),
+      addToCart: (name, price) => this.addToCart(name, price),
+      selectDelivery: (element) => {
+        document.querySelectorAll('.radio-option').forEach(el => el.classList.remove('selected'));
+        element.classList.add('selected');
+      },
+      shareOrder: () => alert('Pedido compartido'),
+      increaseQty: () => {},
+      decreaseQty: () => {},
+      removeFromCart: () => {}
+    };
+  }
+  
+  componentDidMount() {
+    window.goToScreen = (screenName) => this.goToScreen(screenName);
+    window.addToCart = (name, price) => this.addToCart(name, price);
+    window.selectDelivery = (element) => {
+      document.querySelectorAll('.radio-option').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+    };
+    window.shareOrder = () => alert('Pedido #1047 compartido');
+    window.increaseQty = (index) => {
+      this.state.cart[index].quantity += 1;
+      this.updateCart();
+      this.updateBadge();
+    };
+    window.decreaseQty = (index) => {
+      if (this.state.cart[index].quantity > 1) {
+        this.state.cart[index].quantity -= 1;
+      } else {
+        this.removeFromCart(index);
+      }
+      this.updateCart();
+      this.updateBadge();
+    };
+    window.removeFromCart = (index) => {
+      this.state.cart.splice(index, 1);
+      this.updateCart();
+      this.updateBadge();
+    };
+  }
+}
+</script>
+</body>
+</html>

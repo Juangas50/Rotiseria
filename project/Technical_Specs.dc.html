@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silvina - Especificaciones Técnicas</title>
+</helmet>
+
+<div style="background: #FEF9F3; min-height: 100vh; padding: 60px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  
+  <div style="max-width: 1000px; margin: 0 auto;">
+    
+    <!-- Header -->
+    <div style="margin-bottom: 50px;">
+      <h1 style="font-size: 48px; font-weight: 700; color: #1a1a1a; margin: 0 0 12px;">Especificaciones Técnicas</h1>
+      <p style="font-size: 18px; color: #666; margin: 0;">Silvina Rotisería · Desarrollo Frontend & Backend</p>
+    </div>
+
+    <!-- Table of Contents -->
+    <div style="background: #fff; border-radius: 8px; padding: 32px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+      <h2 style="font-size: 20px; font-weight: 700; color: #1a1a1a; margin: 0 0 20px;">Índice</h2>
+      <ol style="padding-left: 20px; margin: 0; line-height: 1.8;">
+        <li><a href="#architecture" style="color: #D97757; text-decoration: none; font-weight: 500;">Arquitectura General</a></li>
+        <li><a href="#frontend" style="color: #D97757; text-decoration: none; font-weight: 500;">Frontend Specs</a></li>
+        <li><a href="#backend" style="color: #D97757; text-decoration: none; font-weight: 500;">Backend Specs</a></li>
+        <li><a href="#database" style="color: #D97757; text-decoration: none; font-weight: 500;">Base de Datos</a></li>
+        <li><a href="#api" style="color: #D97757; text-decoration: none; font-weight: 500;">API Endpoints</a></li>
+        <li><a href="#authentication" style="color: #D97757; text-decoration: none; font-weight: 500;">Autenticación & Seguridad</a></li>
+        <li><a href="#deployment" style="color: #D97757; text-decoration: none; font-weight: 500;">Deployment</a></li>
+      </ol>
+    </div>
+
+    <!-- Architecture -->
+    <section id="architecture" style="margin-bottom: 40px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #D97757;">1. Arquitectura General</h2>
+      
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <h3 style="font-size: 18px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Stack Tecnológico</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+          <div>
+            <h4 style="font-size: 14px; font-weight: 700; color: #D97757; margin: 0 0 12px; text-transform: uppercase;">Frontend</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #666;">
+              <li style="padding: 6px 0;">React 18 + Vite</li>
+              <li style="padding: 6px 0;">Tailwind CSS 3</li>
+              <li style="padding: 6px 0;">React Router v6</li>
+              <li style="padding: 6px 0;">Zustand (State Management)</li>
+              <li style="padding: 6px 0;">Axios (HTTP Client)</li>
+              <li style="padding: 6px 0;">React Query (Data Fetching)</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 style="font-size: 14px; font-weight: 700; color: #5B7C5B; margin: 0 0 12px; text-transform: uppercase;">Backend</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #666;">
+              <li style="padding: 6px 0;">Node.js 18+ LTS</li>
+              <li style="padding: 6px 0;">Express.js 4</li>
+              <li style="padding: 6px 0;">MongoDB 5+ (Atlas)</li>
+              <li style="padding: 6px 0;">JWT (Authentication)</li>
+              <li style="padding: 6px 0;">Stripe API (Payments)</li>
+              <li style="padding: 6px 0;">SendGrid (Email)</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4 style="font-size: 14px; font-weight: 700; color: #1a1a1a; margin: 0 0 12px; text-transform: uppercase;">Hosting & Infra</h4>
+        <div style="background: #F5F5F3; padding: 16px; border-radius: 6px;">
+          <p style="margin: 0; font-size: 14px; color: #666;"><strong>Frontend:</strong> Vercel (Auto-deploy on push)</p>
+          <p style="margin: 8px 0 0; font-size: 14px; color: #666;"><strong>Backend:</strong> AWS EC2 or Railway.app (Node.js)</p>
+          <p style="margin: 8px 0 0; font-size: 14px; color: #666;"><strong>Database:</strong> MongoDB Atlas (Cloud)</p>
+          <p style="margin: 8px 0 0; font-size: 14px; color: #666;"><strong>CDN:</strong> Cloudflare (Images & Static Assets)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frontend Specs -->
+    <section id="frontend" style="margin-bottom: 40px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #D97757;">2. Frontend Specifications</h2>
+      
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Estructura de Carpetas</h3>
+        <pre style="background: #1a1a1a; color: #5B7C5B; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 12px; line-height: 1.6;">src/
+├── components/        # Componentes reutilizables
+├── pages/            # Páginas principales
+├── layouts/          # Layouts (Header, Footer, Sidebar)
+├── hooks/            # Custom hooks (useCart, useAuth)
+├── store/            # Zustand stores
+├── api/              # Configuración axios y endpoints
+├── utils/            # Utilidades (formatters, helpers)
+├── styles/           # Tailwind config y estilos globales
+└── App.jsx           # Entrypoint</pre>
+      </div>
+
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Componentes Principales</h3>
+        
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: #F5F5F3; border-bottom: 2px solid #E8E8E6;">
+              <th style="padding: 12px; text-align: left; font-size: 12px; font-weight: 700; color: #999;">Componente</th>
+              <th style="padding: 12px; text-align: left; font-size: 12px; font-weight: 700; color: #999;">Descripción</th>
+              <th style="padding: 12px; text-align: left; font-size: 12px; font-weight: 700; color: #999;">Props</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #E8E8E6;">
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">ProductCard</td>
+              <td style="padding: 12px; font-size: 13px;">Card de producto con imagen, nombre, precio y botón agregar</td>
+              <td style="padding: 12px; font-size: 12px; color: #999;">product, onAdd</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E8E8E6;">
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">CartItem</td>
+              <td style="padding: 12px; font-size: 13px;">Item en carrito con cantidad ajustable</td>
+              <td style="padding: 12px; font-size: 12px; color: #999;">item, onUpdate, onRemove</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E8E8E6;">
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">OrderForm</td>
+              <td style="padding: 12px; font-size: 13px;">Formulario de checkout con validación</td>
+              <td style="padding: 12px; font-size: 12px; color: #999;">initialData, onSubmit</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E8E8E6;">
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">OrderStatus</td>
+              <td style="padding: 12px; font-size: 13px;">Tracker de estado de pedido en tiempo real</td>
+              <td style="padding: 12px; font-size: 12px; color: #999;">orderId, status</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">AdminPanel</td>
+              <td style="padding: 12px; font-size: 13px;">Dashboard admin con tablas y gráficos</td>
+              <td style="padding: 12px; font-size: 12px; color: #999;">user (admin only)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Rutas (React Router)</h3>
+        
+        <div style="font-size: 13px; color: #666; line-height: 1.8;">
+          <p><strong>/</strong> - Home (Catálogo)</p>
+          <p><strong>/product/:id</strong> - Detalle de producto</p>
+          <p><strong>/cart</strong> - Carrito de compras</p>
+          <p><strong>/checkout</strong> - Pagar pedido</p>
+          <p><strong>/order/:id</strong> - Estado del pedido</p>
+          <p><strong>/profile</strong> - Perfil de usuario</p>
+          <p><strong>/admin/dashboard</strong> - Admin panel</p>
+          <p><strong>/admin/orders</strong> - Gestión de pedidos</p>
+          <p><strong>/admin/inventory</strong> - Gestión de inventario</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backend Specs -->
+    <section id="backend" style="margin-bottom: 40px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #D97757;">3. Backend Specifications</h2>
+      
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Estructura Proyecto</h3>
+        <pre style="background: #1a1a1a; color: #5B7C5B; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 12px; line-height: 1.6;">server/
+├── routes/           # Express routes
+├── controllers/      # Lógica de negocio
+├── models/           # Mongoose schemas
+├── middleware/       # Auth, validation, error handling
+├── utils/            # Helpers, mailers, payments
+├── config/           # DB, env variables
+└── app.js            # Entrypoint</pre>
+      </div>
+
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Modelos de Datos</h3>
+        
+        <div style="font-size: 13px; color: #666; line-height: 1.8;">
+          <p><strong>User</strong> - id, email, password (hash), name, phone, address, role, createdAt</p>
+          <p style="margin-top: 8px;"><strong>Product</strong> - id, name, description, price, category, image, quantity, sku</p>
+          <p style="margin-top: 8px;"><strong>Order</strong> - id, userId, items[], total, status, address, payment_id, createdAt</p>
+          <p style="margin-top: 8px;"><strong>Inventory</strong> - id, productId, quantity, minimum, lastUpdated</p>
+          <p style="margin-top: 8px;"><strong>Category</strong> - id, name, slug, icon, description</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Database -->
+    <section id="database" style="margin-bottom: 40px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #D97757;">4. Base de Datos</h2>
+      
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">MongoDB Collections</h3>
+        
+        <div style="background: #F5F5F3; padding: 16px; border-radius: 6px; margin-bottom: 16px;">
+          <p style="margin: 0; font-size: 13px; color: #666;"><strong>users</strong> - Índices: email (unique), role</p>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #666;"><strong>products</strong> - Índices: category, sku (unique)</p>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #666;"><strong>orders</strong> - Índices: userId, status, createdAt</p>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #666;"><strong>inventory</strong> - Índices: productId (unique)</p>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #666;"><strong>categories</strong> - Índices: slug (unique)</p>
+        </div>
+
+        <h3 style="font-size: 14px; font-weight: 700; color: #1a1a1a; margin: 0 0 12px;">Replicación & Backups</h3>
+        <p style="font-size: 13px; color: #666; margin: 0;">MongoDB Atlas: Replica set de 3 nodos, backups automáticos cada 6 horas, retención 35 días</p>
+      </div>
+    </section>
+
+    <!-- API Endpoints -->
+    <section id="api" style="margin-bottom: 40px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #D97757;">5. API Endpoints</h2>
+      
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <h3 style="font-size: 14px; font-weight: 700; color: #D97757; margin: 0 0 16px; text-transform: uppercase;">Productos</h3>
+        <div style="font-size: 12px; color: #666; line-height: 1.8; font-family: monospace;">
+          <p style="margin: 0;">GET /api/products - Listar todos</p>
+          <p style="margin: 8px 0 0;">GET /api/products/:id - Detalle</p>
+          <p style="margin: 8px 0 0;">GET /api/products?category=pollo - Filtrar por categoría</p>
+          <p style="margin: 8px 0 0;">POST /api/products - Crear (admin only)</p>
+          <p style="margin: 8px 0 0;">PATCH /api/products/:id - Actualizar (admin only)</p>
+        </div>
+
+        <h3 style="font-size: 14px; font-weight: 700; color: #5B7C5B; margin: 24px 0 16px 0; text-transform: uppercase;">Pedidos</h3>
+        <div style="font-size: 12px; color: #666; line-height: 1.8; font-family: monospace;">
+          <p style="margin: 0;">POST /api/orders - Crear pedido</p>
+          <p style="margin: 8px 0 0;">GET /api/orders/:id - Detalle pedido</p>
+          <p style="margin: 8px 0 0;">GET /api/orders - Mis pedidos (user)</p>
+          <p style="margin: 8px 0 0;">PATCH /api/orders/:id/status - Actualizar estado (admin)</p>
+          <p style="margin: 8px 0 0;">DELETE /api/orders/:id - Cancelar pedido</p>
+        </div>
+
+        <h3 style="font-size: 14px; font-weight: 700; color: #E8B84A; margin: 24px 0 16px 0; text-transform: uppercase;">Autenticación</h3>
+        <div style="font-size: 12px; color: #666; line-height: 1.8; font-family: monospace;">
+          <p style="margin: 0;">POST /api/auth/register - Registrarse</p>
+          <p style="margin: 8px 0 0;">POST /api/auth/login - Iniciar sesión</p>
+          <p style="margin: 8px 0 0;">POST /api/auth/refresh - Refrescar token</p>
+          <p style="margin: 8px 0 0;">POST /api/auth/logout - Cerrar sesión</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentication & Security -->
+    <section id="authentication" style="margin-bottom: 40px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #D97757;">6. Autenticación & Seguridad</h2>
+      
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Estrategia de Autenticación</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; color: #666;">
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ JWT (Access token: 15 min, Refresh token: 7 días)</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ Passwords hasheadas con bcrypt (rounds: 10)</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ Roles: admin, preparador, repartidor, customer</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ HTTPS/TLS obligatorio en producción</li>
+          <li style="padding: 8px 0;">✓ CORS configurado solo para dominio Silvina</li>
+        </ul>
+
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 24px 0 16px;">Medidas de Seguridad</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; color: #666;">
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ Rate limiting en auth endpoints (5 intentos/min)</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ Validación de inputs en todos los endpoints</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ SQL injection prevention (Mongoose + escape)</li>
+          <li style="padding: 8px 0; border-bottom: 1px solid #E8E8E6;">✓ XSS prevention con sanitización</li>
+          <li style="padding: 8px 0;">✓ Environment variables para secrets (no hardcoded)</li>
+        </ul>
+
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 24px 0 16px;">Pagos (Stripe)</h3>
+        <div style="background: #F5F5F3; padding: 16px; border-radius: 6px; font-size: 13px; color: #666;">
+          <p style="margin: 0;">✓ Usar Stripe Elements (no almacenar tarjeta)</p>
+          <p style="margin: 8px 0 0;">✓ Webhook para confirmar pago</p>
+          <p style="margin: 8px 0 0;">✓ Idempotency key para prevenir duplicados</p>
+          <p style="margin: 8px 0 0;">✓ Logs de todas las transacciones</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deployment -->
+    <section id="deployment" style="margin-bottom: 60px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #D97757;">7. Deployment & DevOps</h2>
+      
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">Staging & Producción</h3>
+        
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: #F5F5F3; border-bottom: 2px solid #E8E8E6;">
+              <th style="padding: 12px; text-align: left; font-size: 12px; font-weight: 700; color: #999;">Ambiente</th>
+              <th style="padding: 12px; text-align: left; font-size: 12px; font-weight: 700; color: #999;">URL</th>
+              <th style="padding: 12px; text-align: left; font-size: 12px; font-weight: 700; color: #999;">Trigger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #E8E8E6;">
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">Development</td>
+              <td style="padding: 12px; font-size: 13px;">localhost:3000</td>
+              <td style="padding: 12px; font-size: 13px;">Local: npm run dev</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E8E8E6;">
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">Staging</td>
+              <td style="padding: 12px; font-size: 13px;">staging.silvina.app</td>
+              <td style="padding: 12px; font-size: 13px;">Push a rama develop</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px; font-size: 13px; font-weight: 600;">Production</td>
+              <td style="padding: 12px; font-size: 13px;">silvina.app</td>
+              <td style="padding: 12px; font-size: 13px;">Push a rama main + release tag</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin: 0 0 16px;">CI/CD Pipeline</h3>
+        
+        <div style="background: #F5F5F3; padding: 16px; border-radius: 6px; font-size: 13px; color: #666; line-height: 1.8;">
+          <p style="margin: 0;">1. <strong>Test</strong> - npm test (Jest, Cypress)</p>
+          <p style="margin: 8px 0 0;">2. <strong>Lint</strong> - ESLint + Prettier</p>
+          <p style="margin: 8px 0 0;">3. <strong>Build</strong> - npm run build (minify, optimize)</p>
+          <p style="margin: 8px 0 0;">4. <strong>Deploy</strong> - Vercel (frontend) / Railway (backend)</p>
+          <p style="margin: 8px 0 0;">5. <strong>Monitor</strong> - Error tracking (Sentry), Analytics (Plausible)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div style="text-align: center; padding-top: 40px; border-top: 1px solid #E8E8E6; color: #999; font-size: 12px;">
+      <p style="margin: 0;">Especificaciones v1.0 · Válido para desarrollo inmediato</p>
+      <p style="margin: 8px 0 0;">Mantener este documento actualizado conforme cambios en arquitectura</p>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

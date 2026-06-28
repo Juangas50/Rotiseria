@@ -1,0 +1,87 @@
+:root {
+  /* Primary */
+  --color-terracotta: #D97757;
+  --color-terracotta-dark: #C75A4C;
+  --color-cream: #F5E6D3;
+  --color-cream-border: #E8D4BF;
+
+  /* Secondary */
+  --color-olive: #5B7C5B;
+  --color-mustard: #E8B84A;
+  --color-charcoal: #2C2C2C;
+
+  /* Neutrals */
+  --color-white: #FFFFFF;
+  --color-offwhite: #F9F9F9;
+  --color-gray-light: #F0F0F0;
+  --color-gray-border: #E8E8E8;
+  --color-gray-medium: #CCCCCC;
+  --color-gray-dark: #666666;
+  --color-text: #1a1a1a;
+  --color-text-muted: #999999;
+
+  /* States */
+  --color-success: #4CAF50;
+  --color-success-dark: #388E3C;
+  --color-success-text: #2E7D32;
+  --color-success-bg: #E8F5E9;
+  --color-warning: #FF9800;
+  --color-warning-text: #E65100;
+  --color-warning-bg: #FFF3E0;
+  --color-error: #F44336;
+  --color-info: #2196F3;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-h1: 700 32px/1.1 var(--font-family);
+  --font-h2: 600 24px/1.2 var(--font-family);
+  --font-h3: 600 16px/1.3 var(--font-family);
+  --font-body: 400 14px/1.5 var(--font-family);
+  --font-small: 400 12px/1.4 var(--font-family);
+  --font-tiny: 600 11px/1.3 var(--font-family);
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  /* Radius */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font: var(--font-body);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-offwhite);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+
+input, select {
+  font-family: var(--font-family);
+}

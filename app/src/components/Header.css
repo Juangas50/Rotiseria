@@ -1,0 +1,39 @@
+.header {
+  background: var(--color-cream);
+  padding: var(--space-base);
+  border-bottom: 1px solid var(--color-cream-border);
+  flex-shrink: 0;
+}
+
+.header-title {
+  font: var(--font-h2);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  margin-bottom: 2px;
+}
+
+.header-subtitle {
+  font: var(--font-small);
+  color: var(--color-gray-dark);
+}
+
+.header-back {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-back-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  padding: 4px;
+  line-height: 1;
+}
+
+.header-back-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
